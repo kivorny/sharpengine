@@ -34,3 +34,44 @@ details{padding:18px 22px;margin-bottom:12px}summary{cursor:pointer;font-weight:
 footer{border-top:1px solid var(--line);padding:34px 20px;text-align:center;color:var(--mut)}
 @media(max-width:760px){.hero,.detail{grid-template-columns:1fr;text-align:center}.lead{margin:auto}.btns{justify-content:center}.stats{grid-template-columns:repeat(2,1fr)}.nav{justify-content:center}.detail{text-align:left}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* Mobile de verdade (360-430px) */
+html,body{overflow-x:hidden;max-width:100%}
+img{max-width:100%;height:auto}
+@media(max-width:760px){
+ body{font-size:16px;padding-bottom:76px}
+ header{position:sticky}
+ .nav{padding:10px 16px;justify-content:flex-start;flex-wrap:nowrap}
+ .brand{font-size:.95rem;min-height:48px}
+ .brand img{width:36px;height:36px}
+ /* abas viram barra inferior fixa, igual app */
+ .tabs{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:rgba(5,7,12,.94);backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+ .tabs a{display:flex;align-items:center;justify-content:center;min-height:52px;padding:8px 4px;border-radius:12px;font-size:.92rem}
+ main{padding:0 16px 48px}
+ .hero{grid-template-columns:1fr;gap:22px;padding:34px 0 26px;text-align:left}
+ .hero-logo{width:min(190px,58vw);order:-1;justify-self:start}
+ h1{font-size:clamp(2.05rem,10.5vw,2.7rem)}
+ h2{font-size:clamp(1.55rem,7vw,2rem)}
+ .lead{font-size:1.02rem;margin:0}
+ .eyebrow{font-size:.68rem;letter-spacing:.16em}
+ .btns{flex-direction:column;align-items:stretch}
+ .btn{display:flex;align-items:center;justify-content:center;min-height:52px;padding:13px 18px;text-align:center}
+ .stats{grid-template-columns:repeat(2,1fr);gap:10px}
+ .stat{padding:14px 8px}.stat b{font-size:1.18rem}.stat span{font-size:.82rem}
+ section{padding:32px 0 4px}
+ .grid,.steps{grid-template-columns:1fr;gap:14px}
+ .card:hover{transform:none}
+ .feat,.step,.body{padding:19px}
+ .banner{height:132px;font-size:2.5rem}
+ .filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+ .filters::-webkit-scrollbar{display:none}
+ .filters button{flex:0 0 auto;min-height:48px;padding:10px 18px}
+ .nodes{display:grid;grid-template-columns:1fr;gap:9px}
+ .node{min-height:52px;display:flex;align-items:center;flex-wrap:wrap}
+ details{padding:6px 18px}summary{min-height:52px;display:flex;align-items:center}
+ .detail{grid-template-columns:1fr;gap:22px;padding-top:30px;text-align:left}
+ .detail .banner{height:210px;font-size:3.6rem;border-radius:20px}
+ .meta div{flex-direction:column;gap:2px}
+ footer{padding:28px 16px 34px}
+}
+@media(max-width:380px){.stats{grid-template-columns:1fr 1fr}.brand{letter-spacing:.08em}h1{font-size:2rem}}

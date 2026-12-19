@@ -1,10 +1,30 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Docs - Sharp Engine</title><meta name="description" content="Como começar na Sharp Engine."><link rel="icon" href="../logo.png"><link rel="stylesheet" href="../style.css"></head><body>
-<header><div class="nav"><a class="brand" href="../"><img src="../logo.png" alt="Sharp Engine">SHARP <span>ENGINE</span></a><nav class="tabs" aria-label="Principal"><a class="" href="../">Início</a><a class="" href="../plugins/">Plugins</a><a class="" href="../download/">Download</a><a class="active" href="../docs/">Docs</a></nav></div></header>
-<main><section><div class="eyebrow">DOCUMENTAÇÃO</div><h1 style="font-size:clamp(2.2rem,5vw,3.4rem)">Como começar</h1>
-<p class="lead">Do primeiro projeto ao APK instalado, em seis passos simples.</p></section>
-<section><div class="steps"><div class="card step reveal"><i>1</i><h3>Crie o projeto</h3><p>Nome, logo da galeria e pronto: 2D + 3D no mesmo editor.</p></div><div class="card step reveal"><i>2</i><h3>Monte a cena</h3><p>Nodes, água, luz, modelos e animação com keyframes.</p></div><div class="card step reveal"><i>3</i><h3>Teste no Play</h3><p>Jogue dentro da Engine antes de exportar.</p></div><div class="card step reveal"><i>4</i><h3>Exporte o APK</h3><p>Direto no celular, sem PC e sem Termux. Instale e jogue.</p></div><div class="card step reveal"><i>5</i><h3>Permissões do jogo</h3><p>No hub do Projeto, marque só as permissões que o teu jogo usa.</p></div><div class="card step reveal"><i>6</i><h3>World Streaming</h3><p>Opcional e desligado por padrão: ative nas Opções do jogo se o mundo for grande.</p></div></div></section>
-<section><h2>Conceitos rápidos</h2><div class="grid">
-<div class="card feat reveal"><div class="ic">◆</div><h3>Projeto 2D + 3D</h3><p>Sem templates: o editor já abre pronto para os dois.</p></div>
-<div class="card feat reveal"><div class="ic">{}</div><h3>Scripts .shscripts</h3><p>O arquivo do projeto é project.sharp; os scripts são .shscripts.</p></div>
-<div class="card feat reveal"><div class="ic">▶</div><h3>Animação</h3><p>Node Animação como filho do objeto, keyframes na timeline do painel.</p></div></div></section></main><footer><b>SHARP ENGINE</b> · Kivorny<br>Precisão. Velocidade. Simplicidade.</footer><script src="../app.js"></script></body></html>
+<title>Docs - Sharp Engine</title><meta name="description" content="Sharp Engine - crie jogos 2D e 3D no celular."><link rel="icon" href="../logo.png"><link rel="stylesheet" href="../style.css"></head><body>
+<header><div class="nav"><a class="brand" href="../"><img src="../logo.png" alt="">SHARP <span>ENGINE</span></a><nav class="tabs"><a class="" href="../">Início</a><a class="" href="../plugins/">Plugins</a><a class="" href="../download/">Download</a><a class="active" href="../docs/">Docs</a></nav></div></header>
+<main><section style="border:0"><h2>Documentação</h2><p class="sub">O caminho básico, do projeto novo ao APK.</p>
+<h3>1. Criar o projeto</h3><p>Na tela principal, toque em Novo Projeto, escolha nome e logo. A Engine cria as pastas do projeto e o arquivo <code>.nomedia</code>, para as imagens do projeto não aparecerem na galeria.</p>
+<h3>2. Montar a cena</h3><p>Adicione nodes pela árvore: câmera, objetos, água, luz. Selecione um node para editar as propriedades no inspetor.</p>
+<h3>3. Animar</h3><p>Adicione o node Animação como filho do objeto que vai se mover, abra a aba Animação embaixo e marque keyframes na timeline.</p>
+<h3>4. Configurar o jogo</h3><p>No hub do Projeto ficam nome do app, pacote, versão, permissões Android e opções do jogo, como World Streaming (desligado por padrão).</p>
+<h3>5. Exportar</h3><p>Exportar → Android → APK. A Engine gera o arquivo no celular e você escolhe onde salvar.</p>
+<h3 id="plugins">Publicar um plugin no catálogo</h3>
+<p>O catálogo é o arquivo <code>plugins.json</code> na raiz deste site. Para adicionar um plugin, basta acrescentar um item à lista <code>plugins</code> — a página de Plugins, a página de detalhe e a aba Plugins da Engine passam a mostrá-lo, sem mudar código.</p>
+<pre>{
+  "id": "meu-plugin",
+  "name": "Meu Plugin",
+  "description": "O que ele faz, em uma frase.",
+  "category": "2D",
+  "version": "0.1.0",
+  "downloadUrl": ""
+}</pre>
+<table><tr><th>Campo</th><th>Uso</th></tr>
+<tr><td><code>id</code></td><td>Identificador único, usado no link <code>plugins/plugin/?id=meu-plugin</code></td></tr>
+<tr><td><code>name</code> / <code>description</code></td><td>Nome e descrição mostrados no card e no detalhe</td></tr>
+<tr><td><code>category</code></td><td>2D, 3D ou Ferramentas (vira filtro na lista)</td></tr>
+<tr><td><code>version</code></td><td>Versão atual do plugin</td></tr>
+<tr><td><code>downloadUrl</code></td><td>Link do arquivo do plugin. Vazio mostra "Em breve"</td></tr></table></section></main>
+<footer><div class="foot"><div><b style="color:#fff">Sharp Engine</b><p>Engine de jogos 2D e 3D feita pela Kivorny. Em desenvolvimento (alpha), sem lançamento público ainda.</p></div>
+<div><h4>Produto</h4><a href="../download/">Download</a><a href="../plugins/">Plugins</a></div>
+<div><h4>Aprender</h4><a href="../docs/">Documentação</a><a href="../docs/#plugins">Publicar plugin</a></div>
+<div><h4>Kivorny</h4><a href="https://github.com/kivorny">GitHub</a></div></div></footer>
+<script src="../app.js"></script></body></html>

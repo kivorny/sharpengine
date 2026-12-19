@@ -7,22 +7,28 @@
 <h3>3. Animar</h3><p>Adicione o node Animação como filho do objeto que vai se mover, abra a aba Animação embaixo e marque keyframes na timeline.</p>
 <h3>4. Configurar o jogo</h3><p>No hub do Projeto ficam nome do app, pacote, versão, permissões Android e opções do jogo, como World Streaming (desligado por padrão).</p>
 <h3>5. Exportar</h3><p>Exportar → Android → APK. A Engine gera o arquivo no celular e você escolhe onde salvar.</p>
-<h3 id="plugins">Publicar um plugin no catálogo</h3>
-<p>O catálogo é o arquivo <code>plugins.json</code> na raiz deste site. Para adicionar um plugin, basta acrescentar um item à lista <code>plugins</code> — a página de Plugins, a página de detalhe e a aba Plugins da Engine passam a mostrá-lo, sem mudar código.</p>
+<h3 id="plugins">Publicar um plugin C++</h3>
+<p>Plugin da Sharp é código C++ compilado: um pacote <code>.zip</code> com <code>plugin.json</code> e a biblioteca <code>lib&lt;id&gt;.so</code> (<b>arm64-v8a</b>). A Engine baixa o zip pelo catálogo, extrai para <code>&lt;projeto&gt;/plugins/&lt;id&gt;/</code>, carrega com <code>dlopen</code> e chama <code>sharp_plugin_register</code>.</p>
+<p><b>plugin.json</b> (dentro do zip):</p>
 <pre>{
   "id": "meu-plugin",
   "name": "Meu Plugin",
-  "description": "O que ele faz, em uma frase.",
-  "category": "2D",
   "version": "0.1.0",
-  "downloadUrl": ""
+  "category": "3D",
+  "description": "O que ele faz, em uma frase.",
+  "library": "libmeu-plugin.so",
+  "nodes": ["MeuNode"]
 }</pre>
-<table><tr><th>Campo</th><th>Uso</th></tr>
-<tr><td><code>id</code></td><td>Identificador único, usado no link <code>plugins/plugin/?id=meu-plugin</code></td></tr>
-<tr><td><code>name</code> / <code>description</code></td><td>Nome e descrição mostrados no card e no detalhe</td></tr>
-<tr><td><code>category</code></td><td>2D, 3D ou Ferramentas (vira filtro na lista)</td></tr>
-<tr><td><code>version</code></td><td>Versão atual do plugin</td></tr>
-<tr><td><code>downloadUrl</code></td><td>Link do arquivo do plugin. Vazio mostra "Em breve"</td></tr></table></section></main>
+<p><b>plugin.cpp</b> — a .so exporta a ABI C:</p>
+<pre>struct SharpPluginInfo {
+  const char* name;
+  const char* version;
+  const char* const* nodes;
+  int nodeCount;
+};
+extern "C" const SharpPluginInfo* sharp_plugin_register();</pre>
+<p>Compile com o NDK para arm64-v8a, empacote <code>zip meu-plugin.zip plugin.json libmeu-plugin.so</code>, hospede o zip e adicione a entrada no <code>plugins.json</code> deste site com <code>downloadUrl</code> apontando para ele. Exemplo completo em <code>examples/plugin-exemplo/</code> no repositório da Engine. A .so precisa ser arm64-v8a e exportar <code>sharp_plugin_register</code>; fora disso a Engine mostra o erro de carregamento no card.</p>
+</section></main>
 <footer><div class="foot"><div><b style="color:#fff">Sharp Engine</b><p>Engine de jogos 2D e 3D feita pela Kivorny. Em desenvolvimento (alpha), sem lançamento público ainda.</p></div>
 <div><h4>Produto</h4><a href="../download/">Download</a><a href="../plugins/">Plugins</a></div>
 <div><h4>Aprender</h4><a href="../docs/">Documentação</a><a href="../docs/#plugins">Publicar plugin</a></div>

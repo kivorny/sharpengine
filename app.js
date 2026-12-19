@@ -1,0 +1,1 @@
+document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('active'));b.classList.add('active');const c=b.dataset.cat;document.querySelectorAll('[data-category]').forEach(el=>el.style.display=(c==='Todos'||el.dataset.category===c)?'':'none')});

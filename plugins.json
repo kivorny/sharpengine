@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "updated": "2026-12-19",
+  "plugins": [
+    {
+      "id": "sharp-2d-tilemap",
+      "name": "Sharp 2D Tilemap",
+      "description": "Edição de tilemaps e autotiles 2D.",
+      "category": "2D",
+      "version": "0.1.0",
+      "downloadUrl": ""
+    },
+    {
+      "id": "sharp-3d-material-pbr",
+      "name": "Sharp 3D Material PBR",
+      "description": "Materiais e iluminação física para o 3D.",
+      "category": "3D",
+      "version": "0.1.0",
+      "downloadUrl": ""
+    },
+    {
+      "id": "sharp-audio-synthesis",
+      "name": "Sharp Audio Synthesis",
+      "description": "Sintetizador procedural de efeitos sonoros.",
+      "category": "Ferramentas",
+      "version": "0.1.0",
+      "downloadUrl": ""
+    },
+    {
+      "id": "sharp-network-multiplayer",
+      "name": "Sharp Network Multiplayer",
+      "description": "Sincronização multiplayer para jogos.",
+      "category": "Ferramentas",
+      "version": "0.1.0",
+      "downloadUrl": ""
+    },
+    {
+      "id": "sharp-joystick",
+      "name": "Sharp Joystick",
+      "description": "Joystick virtual para jogos exportados.",
+      "category": "Ferramentas",
+      "version": "0.1.0",
+      "downloadUrl": ""
+    }
+  ]
+}
